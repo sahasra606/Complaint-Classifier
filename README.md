@@ -42,16 +42,4 @@ Categories: transactions/refunds, customer service, loans/interest, credit cards
 
 Optional CSV: select a complaint text column and its category column. Use a labelled CSV with a header, comma-separated UTF-8 format, two or more categories and at least five distinct examples for each. Basic cleaning is automatic; labels are used as supplied. A raw FINCORP file containing noncomplaint opinions would need filtering first. Do not upload sensitive account/customer details. The default Streamlit 200 MB limit remains; practical training size depends on RAM. Uploading alone does not train; click Train with this dataset. A new trained model remains active during the session.
 
-## Interview questions
 
-- Why supervised learning? Each training complaint has a known label.
-- Why TF-IDF? ML models need numbers; TF-IDF weights informative words.
-- Why Naive Bayes? A fast text classifier that works with nonnegative text features.
-- Why split before vectorization? To prevent test information leaking into training.
-- Why test? To measure how the model performs on unseen examples.
-- Why F1 as well as accuracy? Small classes may perform poorly despite high overall accuracy.
-- Is it semantic search? No. It predicts one learned category using weighted word features and class probabilities, not embedding similarity.
-- Is it an automated resolution system? No. It classifies for potential routing; humans resolve the complaints.
-- Limitations: imbalanced categories, vocabulary dependence, no verified India-only coverage, one category per complaint, possible wrong predictions, and no production deployment.
-
-No separate unit-test file is required; all ML evaluation lives in model.py.
